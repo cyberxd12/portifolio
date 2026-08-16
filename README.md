@@ -44,40 +44,6 @@ portfolio/
 └── README.md
 ```
 
-## Executar localmente
-
-Abra o arquivo `index.html` no navegador. Se preferir usar um servidor local:
-
-```bash
-python3 -m http.server 8000
-```
-
-Depois acesse `http://localhost:8000`.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório público chamado `portfolio`.
-2. Envie os arquivos deste projeto para a branch `main`.
-3. No repositório, abra **Settings > Pages**.
-4. Em **Source**, selecione **Deploy from a branch**.
-5. Escolha a branch `main`, a pasta `/(root)` e clique em **Save**.
-
-Após a publicação, o endereço será
-`https://cyberxd12.github.io/portfolio/`.
-
-## Enviar pelo terminal
-
-Execute estes comandos dentro da pasta extraída do projeto:
-
-```bash
-git init
-git add .
-git commit -m "Publica portfolio"
-git branch -M main
-git remote add origin https://github.com/cyberxd12/portfolio.git
-git push -u origin main
-```
-
 ## Contato
 
 - [GitHub](https://github.com/cyberxd12)
