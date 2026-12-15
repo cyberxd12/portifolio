@@ -17,8 +17,22 @@ Depois de ativar o GitHub Pages, o portfólio ficará disponível em:
 - HTML5
 - CSS3
 - design responsivo
-- JavaScript (contagem de repositórios via API do GitHub)
+- JavaScript puro (animações de rolagem e contagem de repositórios via API do GitHub)
 - GitHub Pages
+
+## Animações
+
+O site foi pensado como um percurso do início ao fim:
+
+- tema que alterna entre escuro e claro conforme a seção;
+- trilha lateral e barra de progresso da leitura;
+- títulos revelados palavra por palavra e texto que acende ao rolar;
+- terminal digitado, contadores e linha do tempo que se preenche;
+- projetos em rolagem horizontal fixada (em telas grandes);
+- cartão de contato que se expande ao chegar ao final.
+
+Quem prefere menos movimento (`prefers-reduced-motion`) vê o conteúdo sem
+animações, e o site continua legível mesmo sem JavaScript.
 
 O projeto é totalmente estático e não exige instalação de dependências,
 servidor ou processo de build.
@@ -40,6 +54,7 @@ servidor ou processo de build.
 portifolio/
 ├── index.html
 ├── styles.css
+├── script.js
 ├── public/
 │   ├── favicon.svg
 │   └── og-backend.png
