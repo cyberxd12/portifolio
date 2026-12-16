@@ -24,6 +24,8 @@ Depois de ativar o GitHub Pages, o portfólio ficará disponível em:
 
 O site foi pensado como um percurso do início ao fim:
 
+- fundo com uma rede de dados animada (pontos, ligações e pacotes que
+  percorrem a rede), que reage ao mouse e à rolagem;
 - tema que alterna entre escuro e claro conforme a seção;
 - trilha lateral e barra de progresso da leitura;
 - títulos revelados palavra por palavra e texto que acende ao rolar;
@@ -55,6 +57,7 @@ portifolio/
 ├── index.html
 ├── styles.css
 ├── script.js
+├── bg.js
 ├── public/
 │   ├── favicon.svg
 │   └── og-backend.png
