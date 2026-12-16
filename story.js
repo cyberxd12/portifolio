@@ -12,16 +12,16 @@
 
   /* ---------- Roteiro: uma cena por seção ---------- */
   const BEATS = {
-    inicio: { file: "ola.py", say: "Olá! Vou montar este site enquanto você rola.", done: "✓ tudo pronto para começar", target: "#inicio h1" },
-    sobre: { file: "perfil.md", say: "Escrevendo meu perfil...", done: "✓ perfil publicado", target: "#sobre h2" },
-    experiencia: { file: "estagio.log", say: "Registrando a experiência. Café na mão!", done: "✓ experiência no ar", target: "#experiencia h2" },
-    projetos: { file: "projetos/", say: "Compilando 6 projetos...", done: "✓ build concluído", target: "#projetos h2" },
-    habilidades: { file: "stack.txt", say: "Carregando a stack...", done: "✓ stack carregada", target: "#habilidades h2" },
-    formacao: { file: "diploma.md", say: "Estudar também é codar.", done: "✓ capelo equipado", target: "#formacao .educationList" },
-    contato: { file: "contato.sh", say: "Fim do percurso! Bora conversar?", done: "✓ obrigado pela visita!", target: "#contato h2", finale: true },
+    inicio: { file: "ola.py", say: "Olá! Vou montar o site.", done: "✓ pronto", target: "#inicio h1" },
+    sobre: { file: "perfil.md", say: "Escrevendo o perfil...", done: "✓ publicado", target: "#sobre h2" },
+    experiencia: { file: "estagio.log", say: "Café e experiência...", done: "✓ no ar", target: "#experiencia h2" },
+    projetos: { file: "projetos/", say: "Compilando projetos...", done: "✓ build ok", target: "#projetos h2" },
+    habilidades: { file: "stack.txt", say: "Carregando a stack...", done: "✓ carregada", target: "#habilidades h2" },
+    formacao: { file: "diploma.md", say: "Estudando...", done: "✓ capelo equipado", target: "#formacao .educationList" },
+    contato: { file: "contato.sh", say: "Fim do percurso!", done: "✓ valeu pela visita!", target: "#contato h2", finale: true },
   };
   const ORDER = Object.keys(BEATS);
-  const TIPS = ["Psiu! Passe o mouse nos projetos.", "Eu rodo em 60 fps, sabia?", "Clique em Contato, eu respondo!", "Esse café já esfriou..."];
+  const TIPS = ["Passe o mouse nos projetos!", "Rodando a 60 fps.", "O café esfriou...", "Bora conversar?"];
 
   /* ---------- Elementos ---------- */
   const box = document.createElement("aside");
@@ -235,7 +235,7 @@
         tx, ty: ty + rand(-18, 18),
         cx: (o.x + tx) / 2 + rand(-80, 80), cy: Math.min(o.y, ty) - rand(120, 260),
         t0: now + i * 45, dur: rand(850, 1250),
-        size: Math.round(rand(5, 10)), color: pick(CODE_COLORS), rot: rand(0, Math.PI), spin: rand(-6, 6),
+        size: Math.round(rand(4, 7)), color: pick(CODE_COLORS), rot: rand(0, Math.PI), spin: rand(-6, 6),
         onArrive: () => {
           if (notified) return;
           notified = true;
@@ -252,7 +252,7 @@
   function confetti() {
     if (reduce || hidden) return;
     const o = screenOrigin();
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 30; i++) {
       sparks.push({ x: o.x, y: o.y, vx: rand(-11, 3), vy: rand(-15, -5), g: 0.38, life: rand(1600, 2600), born: performance.now(), size: Math.round(rand(4, 9)), color: pick(CODE_COLORS), rot: rand(0, 3), spin: rand(-8, 8) });
     }
     startFx();
@@ -329,15 +329,15 @@
     lines.push(makeLine());
     const target = document.querySelector(beat.target);
     setTimeout(() => {
-      launch(target, beat.finale ? 10 : 14);
+      launch(target, beat.finale ? 6 : 8);
       if (beat.finale) { state.finale = true; setTimeout(confetti, 900); }
     }, reduce ? 0 : 900);
     setTimeout(() => {
-      say(beat.file, beat.done, beat.finale && innerWidth > 680 ? 0 : 3800);
+      say(beat.file, beat.done, beat.finale ? 4000 : 2200);
       state.typing = 0.25;
       playing = false;
       if (pending) { const next = pending; pending = null; play(next); }
-    }, reduce ? 300 : 2600);
+    }, reduce ? 300 : 2200);
   }
 
   /* ---------- Acompanha o percurso ---------- */
@@ -361,7 +361,7 @@
   // Clicar no personagem: ele acena e dá uma dica
   canvas.addEventListener("click", () => {
     state.wave = 1500;
-    say("", pick(TIPS), 2600);
+    say("", pick(TIPS), 2000);
   });
 
   /* ---------- Animação do personagem (ritmo de pixel art) ---------- */
